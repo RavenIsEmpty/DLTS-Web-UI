@@ -1,303 +1,507 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DLTS Cambodia - Branches</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/style.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
     <style>
-      .btn-edit {
-        background-color: #f97316;
-        /* Orange */
-        color: white;
-        border: none;
-        padding: 5px 15px;
-        border-radius: 20px;
-        font-size: 0.8rem;
-        display: flex;
-        align-items: center;
-        gap: 5px;
-      }
+        .btn-edit {
+            background-color: #f97316;
+            /* Orange */
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
 
-      .btn-edit:hover {
-        background-color: #ea580c;
-        color: white;
-      }
+        .btn-edit:hover {
+            background-color: #ea580c;
+            color: white;
+            transform: translateY(-1px);
+        }
 
-      .status-active {
-        background-color: #5a67d8;
-        /* Blue like the header */
-        color: white;
-        padding: 5px 15px;
-        border-radius: 5px;
-        font-size: 0.8rem;
-        display: inline-block;
-        text-align: center;
-        min-width: 80px;
-      }
+        .status-badge-custom {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            display: inline-block;
+            text-align: center;
+            min-width: 75px;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background-color: #5a67d8;
+            /* Blue */
+            color: white;
+        }
+
+        .status-inactive {
+            background-color: #94a3b8;
+            /* Grayish blue */
+            color: white;
+        }
+
+        .table-container {
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem !important;
+        }
+
+        .province-header {
+            background-color: #8c8986;
+            color: white;
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        .table-custom thead th {
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-weight: 600;
+            padding: 15px 20px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .table-custom tbody td {
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            color: #1f2937;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .address-col {
+            max-width: 250px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Add New Branch Modal Styles */
+        .modal-header-custom {
+            background-color: #7c3aed;
+            /* Purple from UI */
+            color: white;
+            border-bottom: none;
+            padding: 1rem 1.5rem;
+        }
+
+        .modal-header-custom .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .form-label-custom {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-label-custom .text-danger {
+            margin-left: 2px;
+        }
+
+        .address-header {
+            background-color: #f3f4f6;
+            padding: 0.5rem 1rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .modal-footer-custom {
+            border-top: none;
+            padding: 1rem 1.5rem 1.5rem;
+            gap: 10px;
+        }
+
+        .btn-save-custom {
+            background-color: #10b981;
+            /* Green from UI */
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-save-custom:hover {
+            background-color: #059669;
+            color: white;
+        }
+
+        .btn-close-custom {
+            background-color: #ef4444;
+            /* Red from UI */
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-close-custom:hover {
+            background-color: #dc2626;
+            color: white;
+        }
+
+        .form-control-custom,
+        .form-select-custom {
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            padding: 0.6rem;
+            font-size: 0.9rem;
+        }
+
+        .form-control-custom:focus,
+        .form-select-custom:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 0.1rem rgba(124, 58, 237, 0.1);
+        }
     </style>
-  </head>
+</head>
 
-  <body>
+<body>
+
     <!-- Top Navbar -->
     <nav class="top-navbar">
-      <div class="brand-logo">
-        <div class="logo-circle">DL</div>
-        <div>
-          <div class="fw-bold">DLTS Cambodia</div>
-          <div style="font-size: 0.75rem; font-weight: 400; opacity: 0.9">
-            Domestic Logistic Tracking - Gen-Z-UI
-          </div>
+        <div class="brand-logo">
+            <div class="logo-circle">DL</div>
+            <div>
+                <div class="fw-bold">DLTS Cambodia</div>
+                <div style="font-size: 0.75rem; font-weight: 400; opacity: 0.9;">Domestic Logistic Tracking - Gen-Z-UI
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="user-profile">
-        <div class="text-end d-none d-md-block">
-          <div class="fw-bold">Hello,</div>
-          <div style="font-size: 0.8rem">SAY Koemsor</div>
+        <div class="user-profile">
+            <div class="text-end d-none d-md-block">
+                <div class="fw-bold">Hello,</div>
+                <div style="font-size: 0.8rem;">SAY Koemsor</div>
+            </div>
+            <img src="https://ui-avatars.com/api/?name=Say+Koemsor&background=0D8ABC&color=fff" alt="User"
+                class="user-avatar">
         </div>
-        <img
-          src="https://ui-avatars.com/api/?name=Say+Koemsor&background=0D8ABC&color=fff"
-          alt="User"
-          class="user-avatar"
-        />
-      </div>
     </nav>
 
     <!-- Sidebar -->
     <div class="sidebar">
-      <div class="sidebar-header">MAIN</div>
-      <nav class="nav flex-column">
-        <a href="index.html" class="nav-link">
-          <i class="bi bi-grid-1x2-fill"></i> Dashboard
-        </a>
-        <a href="shipment.html" class="nav-link">
-          <i class="bi bi-plus-circle"></i> Shipment
-        </a>
-        <a href="tracking.html" class="nav-link">
-          <i class="bi bi-eye"></i> Tracking Page
-        </a>
-        <a href="branches.html" class="nav-link active">
-          <i class="bi bi-diagram-3"></i> Branches
-        </a>
-        <a href="users.html" class="nav-link">
-          <i class="bi bi-people"></i> Users
-        </a>
-        <a href="report.html" class="nav-link">
-          <i class="bi bi-file-earmark-text"></i> Report
-        </a>
-      </nav>
+        <div class="sidebar-header">MAIN</div>
+        <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            </a>
+            <a href="shipment.html" class="nav-link">
+                <i class="bi bi-plus-circle"></i> Shipment
+            </a>
+            <a href="tracking.html" class="nav-link">
+                <i class="bi bi-eye"></i> Tracking Page
+            </a>
+            <a href="branches.html" class="nav-link active">
+                <i class="bi bi-diagram-3"></i> Branches
+            </a>
+            <a href="users.html" class="nav-link">
+                <i class="bi bi-people"></i> Users
+            </a>
+            <a href="report.html" class="nav-link">
+                <i class="bi bi-file-earmark-text"></i> Report
+            </a>
+        </nav>
     </div>
 
     <!-- Main Content -->
     <main class="main-content">
-      <div
-        class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3 bg-white p-3 rounded shadow-sm"
-      >
-        <h2 class="fw-bold m-0 text-dark">Branches</h2>
+        <div
+            class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3 bg-white p-3 rounded shadow-sm">
+            <h2 class="fw-bold m-0 text-dark">Branches</h2>
 
-        <div class="d-flex gap-3 align-items-center flex-wrap">
-          <div class="input-group" style="width: 300px">
-            <span class="input-group-text bg-white border-end-0"
-              ><i class="bi bi-search"></i
-            ></span>
-            <input
-              type="text"
-              class="form-control border-start-0 ps-0"
-              placeholder="Search Branch......"
-            />
-          </div>
-          <button
-            class="btn btn-primary rounded px-4"
-            style="background-color: #5a67d8; border-color: #5a67d8"
-          >
-            <i class="bi bi-plus text-white"></i> New Branch
-          </button>
+            <div class="d-flex gap-3 align-items-center flex-wrap">
+                <div class="position-relative" style="width: 300px;">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                        <input type="text" id="branchSearchInput" class="form-control border-start-0 ps-0"
+                            placeholder="Search Branch......" autocomplete="off">
+                    </div>
+                    <ul id="branchSuggestions"
+                        style="display:none; position:absolute; top:100%; left:0; right:0; background:white; border:1px solid #d1d5db; border-radius:6px; list-style:none; margin:4px 0 0; padding:4px 0; z-index:9999; box-shadow:0 4px 12px rgba(0,0,0,0.1); max-height:220px; overflow-y:auto;">
+                    </ul>
+                </div>
+                <button class="btn btn-primary rounded px-4" style="background-color: #5a67d8; border-color: #5a67d8;"
+                    data-bs-toggle="modal" data-bs-target="#addBranchModal">
+                    <i class="bi bi-plus text-white"></i> New Branch
+                </button>
+            </div>
         </div>
-      </div>
 
-      <!-- Table Section 1 -->
-      <div
-        class="table-container p-0 overflow-hidden mb-4"
-        style="background-color: #8c8986; /* Brownish gray header */"
-      >
-        <div class="p-3 text-white fw-bold">Phnom Penh</div>
-        <div class="bg-white">
-          <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-              <thead class="bg-light">
-                <tr>
-                  <th>Branch code</th>
-                  <th>Branch Type</th>
-                  <th>Branch Name</th>
-                  <th>Phone number</th>
-                  <th>ID No</th>
-                  <th class="text-center">Status</th>
-                  <th>Address</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>TK001</td>
-                  <td>Origin</td>
-                  <td>Touk kork</td>
-                  <td>096 381 4319</td>
-                  <td>09876543</td>
-                  <td class="text-center">
-                    <span class="status-active">Active</span>
-                  </td>
-                  <td>
-                    <div
-                      class="d-flex justify-content-between align-items-center"
-                    >
-                      <span>Toek thla distict, P...</span>
-                      <button class="btn-edit">
-                        <i class="bi bi-pencil-fill"></i> Edit
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>SK002</td>
-                  <td>Transit</td>
-                  <td>Toek Tla</td>
-                  <td>096 381 4319</td>
-                  <td>09876543</td>
-                  <td class="text-center">
-                    <span class="status-active">Active</span>
-                  </td>
-                  <td>
-                    <div
-                      class="d-flex justify-content-between align-items-center"
-                    >
-                      <span>Toek thla distict, P...</span>
-                      <button class="btn-edit">
-                        <i class="bi bi-pencil-fill"></i> Edit
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>012</td>
-                  <td>Destination</td>
-                  <td>Sen sok</td>
-                  <td>096 381 4319</td>
-                  <td>09876543</td>
-                  <td class="text-center">
-                    <span class="status-active">Active</span>
-                  </td>
-                  <td>
-                    <div
-                      class="d-flex justify-content-between align-items-center"
-                    >
-                      <span>Toek thla distict, P...</span>
-                      <button class="btn-edit">
-                        <i class="bi bi-pencil-fill"></i> Edit
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>012</td>
-                  <td>Hub</td>
-                  <td>Sen sok</td>
-                  <td>096 381 4319</td>
-                  <td>09876543</td>
-                  <td class="text-center">
-                    <span class="status-active">Active</span>
-                  </td>
-                  <td>
-                    <div
-                      class="d-flex justify-content-between align-items-center"
-                    >
-                      <span>Toek thla distict, P...</span>
-                      <button class="btn-edit">
-                        <i class="bi bi-pencil-fill"></i> Edit
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <!-- Table Section 1 -->
+        <div class="table-container p-0 overflow-hidden mb-4"
+            style="background-color: #8c8986; /* Brownish gray header */">
+            <div class="p-3 text-white fw-bold">
+                Phnom Penh
+            </div>
+            <div class="bg-white">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th>Branch code</th>
+                                <th>Branch Type</th>
+                                <th>Branch Name</th>
+                                <th>Phone number</th>
+                                <th>ID No</th>
+                                <th class="text-center">Status</th>
+                                <th>Address</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>TK001</td>
+                                <td>Origin</td>
+                                <td>Touk kork</td>
+                                <td>096 381 4319</td>
+                                <td>09876543</td>
+                                <td class="text-center"><span class="status-active">Active</span></td>
+                                <td>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span>Toek thla distict, P...</span>
+                                        <button class="btn-edit"><i class="bi bi-pencil-fill"></i> Edit</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>SK002</td>
+                                <td>Transit</td>
+                                <td>Toek Tla</td>
+                                <td>096 381 4319</td>
+                                <td>09876543</td>
+                                <td class="text-center"><span class="status-active">Active</span></td>
+                                <td>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span>Toek thla distict, P...</span>
+                                        <button class="btn-edit"><i class="bi bi-pencil-fill"></i> Edit</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>012</td>
+                                <td>Destination</td>
+                                <td>Sen sok</td>
+                                <td>096 381 4319</td>
+                                <td>09876543</td>
+                                <td class="text-center"><span class="status-active">Active</span></td>
+                                <td>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span>Toek thla distict, P...</span>
+                                        <button class="btn-edit"><i class="bi bi-pencil-fill"></i> Edit</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>012</td>
+                                <td>Hub</td>
+                                <td>Sen sok</td>
+                                <td>096 381 4319</td>
+                                <td>09876543</td>
+                                <td class="text-center"><span class="status-active">Active</span></td>
+                                <td>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span>Toek thla distict, P...</span>
+                                        <button class="btn-edit"><i class="bi bi-pencil-fill"></i> Edit</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
-      </div>
 
-      <!-- Table Section 2 (Duplicate for effect) -->
-      <div
-        class="table-container p-0 overflow-hidden mb-4"
-        style="background-color: #8c8986"
-      >
-        <div class="p-3 text-white fw-bold">Phnom Penh</div>
-        <div class="bg-white">
-          <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-              <thead class="bg-light">
-                <tr>
-                  <th>Branch code</th>
-                  <th>Branch Type</th>
-                  <th>Branch Name</th>
-                  <th>Phone number</th>
-                  <th>ID No</th>
-                  <th class="text-center">Status</th>
-                  <th>Address</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>TK001</td>
-                  <td>Origin</td>
-                  <td>Touk kork</td>
-                  <td>096 381 4319</td>
-                  <td>09876543</td>
-                  <td class="text-center">
-                    <span class="status-active">Active</span>
-                  </td>
-                  <td>
-                    <div
-                      class="d-flex justify-content-between align-items-center"
-                    >
-                      <span>Toek thla distict, P...</span>
-                      <button class="btn-edit">
-                        <i class="bi bi-pencil-fill"></i> Edit
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>SK002</td>
-                  <td>Transit</td>
-                  <td>Toek Tla</td>
-                  <td>096 381 4319</td>
-                  <td>09876543</td>
-                  <td class="text-center">
-                    <span class="status-active">Active</span>
-                  </td>
-                  <td>
-                    <div
-                      class="d-flex justify-content-between align-items-center"
-                    >
-                      <span>Toek thla distict, P...</span>
-                      <button class="btn-edit">
-                        <i class="bi bi-pencil-fill"></i> Edit
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <!-- Table Section 2 (Duplicate for effect) -->
+        <div class="table-container p-0 overflow-hidden mb-4" style="background-color: #8c8986;">
+            <div class="p-3 text-white fw-bold">
+                Phnom Penh
+            </div>
+            <div class="bg-white">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th>Branch code</th>
+                                <th>Branch Type</th>
+                                <th>Branch Name</th>
+                                <th>Phone number</th>
+                                <th>ID No</th>
+                                <th class="text-center">Status</th>
+                                <th>Address</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>TK001</td>
+                                <td>Origin</td>
+                                <td>Touk kork</td>
+                                <td>096 381 4319</td>
+                                <td>09876543</td>
+                                <td class="text-center"><span class="status-active">Active</span></td>
+                                <td>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span>Toek thla distict, P...</span>
+                                        <button class="btn-edit"><i class="bi bi-pencil-fill"></i> Edit</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>SK002</td>
+                                <td>Transit</td>
+                                <td>Toek Tla</td>
+                                <td>096 381 4319</td>
+                                <td>09876543</td>
+                                <td class="text-center"><span class="status-active">Active</span></td>
+                                <td>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span>Toek thla distict, P...</span>
+                                        <button class="btn-edit"><i class="bi bi-pencil-fill"></i> Edit</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
-      </div>
+
     </main>
 
+    <!-- Add New Branch Modal -->
+    <div class="modal fade" id="addBranchModal" tabindex="-1" aria-labelledby="addBranchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content border-0">
+                <div class="modal-header modal-header-custom">
+                    <h5 class="modal-title fw-bold" id="addBranchModalLabel">Add New Branch</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="addBranchForm">
+                        <input type="hidden" name="originalCode" id="editBranchOriginalCode">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label form-label-custom">Branch Name<span
+                                        class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-custom" name="branchName"
+                                    placeholder="SAY Koemsor" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label form-label-custom">Branch Code <span
+                                        class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-custom" name="branchCode"
+                                    placeholder="KOUK Bronith" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label form-label-custom">Phone Number<span
+                                        class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-custom" name="phoneNumber"
+                                    placeholder="098765432" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label form-label-custom">Status <span
+                                        class="text-danger">*</span></label>
+                                <select class="form-select form-select-custom" name="status" required>
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label form-label-custom">Branch type</label>
+                                <select class="form-select form-select-custom" name="branchType">
+                                    <option value="" selected>Select</option>
+                                    <option value="Origin">Origin</option>
+                                    <option value="Transit">Transit</option>
+                                    <option value="Destination">Destination</option>
+                                    <option value="Hub">Hub</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="address-header">Address</div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label form-label-custom">Province<span
+                                        class="text-danger">*</span></label>
+                                <select class="form-select form-select-custom" name="province" required>
+                                    <option value="Tboung Khmun" selected>Tboung Khmun</option>
+                                    <option value="Phnom Penh">Phnom Penh</option>
+                                    <option value="Siem Reap">Siem Reap</option>
+                                    <!-- Add more as needed -->
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label form-label-custom">District<span
+                                        class="text-danger">*</span></label>
+                                <select class="form-select form-select-custom" name="district" required>
+                                    <option value="Pornhea Krek" selected>Pornhea Krek</option>
+                                    <!-- Add more as needed -->
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label form-label-custom">Commune<span
+                                        class="text-danger">*</span></label>
+                                <select class="form-select form-select-custom" name="commune" required>
+                                    <option value="Dountey" selected>Dountey</option>
+                                    <!-- Add more as needed -->
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label form-label-custom">Village<span
+                                        class="text-danger">*</span></label>
+                                <select class="form-select form-select-custom" name="village" required>
+                                    <option value="Rerl Ler" selected>Rerl Ler</option>
+                                    <!-- Add more as needed -->
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label form-label-custom">Coordinates<span
+                                        class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-custom" name="coordinates"
+                                    placeholder="11.601973, 104.873838" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer modal-footer-custom justify-content-end">
+                    <button type="button" class="btn btn-close-custom" data-bs-dismiss="modal">
+                        <i class="bi bi-x-lg"></i> Close
+                    </button>
+                    <button type="button" class="btn btn-save-custom" id="saveBranchBtn">
+                        <i class="bi bi-check-lg"></i> Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data-manager.js"></script>
+    <script src="js/script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  </body>
+</body>
+
 </html>
