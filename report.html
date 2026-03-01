@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DLTS Cambodia - Report</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .report-header-nav {
+            font-size: 1.1rem;
+            color: #4a5568;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .report-header-nav select {
+            border: none;
+            background: transparent;
+            font-weight: bold;
+            color: #2d3748;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .report-header-nav select:focus {
+            outline: none;
+        }
+
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .report-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .branch-header {
+            background-color: #d1d5db;
+            /* Gray background for branch header */
+            padding: 10px 20px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .table-custom th {
+            font-size: 0.85rem;
+            color: #4b5563;
+            font-weight: 600;
+            padding: 15px 10px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .table-custom td {
+            font-size: 0.85rem;
+            padding: 15px 10px;
+            color: #374151;
+            vertical-align: middle;
+        }
+
+        .table-custom tr:last-child td {
+            border-bottom: none;
+        }
+
+        .group-summary-row {
+            background-color: #bae6fd;
+            /* Light blue summary row */
+            color: #0369a1;
+            /* Dark blue text */
+            font-weight: 600;
+        }
+
+        .summary-label {
+            color: #ea580c;
+            /* Orange tint for "Total :" label if needed, matching image hint? Or just keep consistent */
+            color: #f97316;
+        }
+
+        .btn-filter {
+            background-color: #0ea5e9;
+            /* Blue */
+            color: white;
+            border: none;
+        }
+
+        .btn-filter:hover {
+            background-color: #0284c7;
+            color: white;
+        }
+
+        .btn-export {
+            background-color: #65a30d;
+            /* Green */
+            color: white;
+            border: none;
+        }
+
+        .btn-export:hover {
+            background-color: #4d7c0f;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Navbar -->
+    <nav class="top-navbar">
+        <div class="brand-logo">
+            <div class="logo-circle">DL</div>
+            <div>
+                <div class="fw-bold">DLTS Cambodia</div>
+                <div style="font-size: 0.75rem; font-weight: 400; opacity: 0.9;">Domestic Logistic Tracking - Gen-Z-UI
+                </div>
+            </div>
+        </div>
+        <div class="user-profile">
+            <div class="text-end d-none d-md-block">
+                <div class="fw-bold">Hello,</div>
+                <div style="font-size: 0.8rem;">SAY Koemsor</div>
+            </div>
+            <img src="https://ui-avatars.com/api/?name=Say+Koemsor&background=0D8ABC&color=fff" alt="User"
+                class="user-avatar">
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">MAIN</div>
+        <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            </a>
+            <a href="shipment.html" class="nav-link">
+                <i class="bi bi-plus-circle"></i> Shipment
+            </a>
+            <a href="tracking.html" class="nav-link">
+                <i class="bi bi-eye"></i> Tracking Page
+            </a>
+            <a href="branches.html" class="nav-link">
+                <i class="bi bi-diagram-3"></i> Branches
+            </a>
+            <a href="users.html" class="nav-link">
+                <i class="bi bi-people"></i> Users
+            </a>
+            <a href="report.html" class="nav-link active">
+                <i class="bi bi-file-earmark-text"></i> Report
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Breadcrumb / Header -->
+        <div class="report-header-nav">
+            <span class="text-muted">Insight By</span>
+            <i class="bi bi-chevron-right small"></i>
+            <select class="form-select w-auto shadow-none border-0 p-0 fs-5 fw-bold" style="background: transparent;"
+                onchange="if(this.value) window.location.href=this.value;">
+                <option value="report.html" selected>As Day</option>
+                <option value="month">As Month</option>
+                <option value="report-year.html">As Year</option>
+            </select>
+        </div>
+
+        <div class="bg-white rounded-3 shadow-sm p-4 mb-4">
+            <h4 class="fw-bold mb-4">Insight by Bank ( December-2025 )</h4>
+
+            <!-- Filters -->
+            <div class="row g-3 align-items-center mb-4">
+                <div class="col-md-3">
+                    <select class="form-select">
+                        <option>All Branches</option>
+                        <option>Phnom Penh</option>
+                        <option>Siem Reap</option>
+                    </select>
+                </div>
+                <div class="col-md-auto ms-auto d-flex gap-2">
+                    <input type="text" class="form-control" placeholder="Date from" onfocus="(this.type='date')"
+                        onblur="(this.type='text')">
+                    <input type="text" class="form-control" placeholder="Date to" onfocus="(this.type='date')"
+                        onblur="(this.type='text')">
+                </div>
+                <div class="col-md-auto d-flex gap-2">
+                    <button class="btn btn-filter px-4"><i class="bi bi-funnel-fill me-1"></i> Filter</button>
+                    <button class="btn btn-export px-4"><i class="bi bi-file-earmark-excel-fill me-1"></i>
+                        Export</button>
+                </div>
+            </div>
+
+            <!-- Report Table Container -->
+            <div class="report-container border">
+
+                <!-- Group 1: Phnom Penh -->
+                <div class="branch-header">Phnom Penh</div>
+                <div class="table-responsive">
+                    <table class="table table-custom mb-0">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Sender</th>
+                                <th>Receiver</th>
+                                <th>Type Packag</th>
+                                <th>Date Time</th>
+                                <th>Price</th>
+                                <th>Destination</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><a href="#" class="text-primary text-decoration-none">KH-2093864-AB2</a></td>
+                                <td>00987654</td>
+                                <td>08987654</td>
+                                <td>Clothes</td>
+                                <td>12, April 2025</td>
+                                <td>$ 3</td>
+                                <td>Seim Reap - Phnom Penh</td>
+                            </tr>
+                            <tr>
+                                <td><a href="#" class="text-primary text-decoration-none">KH-2093864-AB2</a></td>
+                                <td>00987654</td>
+                                <td>08987654</td>
+                                <td>Clothes</td>
+                                <td>12, April 2025</td>
+                                <td>$ 3</td>
+                                <td>Seim Reap - Phnom Penh</td>
+                            </tr>
+                            <tr>
+                                <td><a href="#" class="text-primary text-decoration-none">KH-2093864-AB2</a></td>
+                                <td>00987654</td>
+                                <td>08987654</td>
+                                <td>Clothes</td>
+                                <td>12, April 2025</td>
+                                <td>$ 3</td>
+                                <td>Seim Reap - Phnom Penh</td>
+                            </tr>
+                            <tr>
+                                <td><a href="#" class="text-primary text-decoration-none">KH-2093864-AB2</a></td>
+                                <td>00987654</td>
+                                <td>08987654</td>
+                                <td>Clothes</td>
+                                <td>12, April 2025</td>
+                                <td>$ 3</td>
+                                <td>Seim Reap - Phnom Penh</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="group-summary-row border-top-0">
+                                <td colspan="4" class="ps-3 text-warning">Total : 5 shipment</td>
+                                <td colspan="3" class="text-end pe-4 text-warning">Amount price : $ 15</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Spacer -->
+                <div
+                    style="height: 20px; background: #f8f9fa; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb;">
+                </div>
+
+                <!-- Group 2: Siem Reap -->
+                <div class="branch-header border-top-0">Seim Reap</div>
+                <div class="table-responsive">
+                    <table class="table table-custom mb-0">
+                        <!-- Header repeated for clarity as per image or minimal? Image implies it might share header or repeat. Repeating is safer for long lists. -->
+                        <!-- Looking at image text again: it lists rows right after header? Actually the image had headers again? "Code Sender..." 
+                              The OCR showed keys. It's safe to headers again or just rows. I'll hide headers visually if prefered, but for now I will keep them for readability or remove them if it looks cluttered. 
+                              The prompt pattern usually implies repetition or a single main header. 
+                              Let's keep it simple: Just rows, but maybe the columns align? 
+                              In HTML tables, aligning columns across separate tables is hard. 
+                              Better to use one table with subheading rows?
+                              The design shows "Phnom Penh" as a wide row, then data.
+                              Then "Total : ..." as a wide row.
+                              Then "Seim Reap" as a wide row...
+                              Let's try that single table approach for perfect alignment.
+                         -->
+                        <!-- Switching strategy to Single Table with Class Headers for alignment -->
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr class="bg-white border-bottom">
+                                    <th>Code</th>
+                                    <th>Sender</th>
+                                    <th>Receiver</th>
+                                    <th>Type Packag</th>
+                                    <th>Date Time</th>
+                                    <th>Price</th>
+                                    <th>Destination</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Group 1 Header -->
+                                <tr class="table-group-header">
+                                    <td colspan="7" class="branch-header">Phnom Penh</td>
+                                </tr>
+                                <tr>
+                                    <td><a href="#" class="text-primary text-decoration-none">KH-2093864-AB2</a></td>
+                                    <td>00987654</td>
+                                    <td>08987654</td>
+                                    <td>Clothes</td>
+                                    <td>12, April 2025</td>
+                                    <td>$ 3</td>
+                                    <td>Seim Reap - Phnom Penh</td>
+                                </tr>
+                                <tr>
+                                    <td><a href="#" class="text-primary text-decoration-none">KH-2093864-AB2</a></td>
+                                    <td>00987654</td>
+                                    <td>08987654</td>
+                                    <td>Clothes</td>
+                                    <td>12, April 2025</td>
+                                    <td>$ 3</td>
+                                    <td>Seim Reap - Phnom Penh</td>
+                                </tr>
+                                <tr class="group-summary-row">
+                                    <td colspan="4" class="ps-3" style="color: #f97316;">Total : 5 shipment</td>
+                                    <td colspan="3" class="text-end pe-4" style="color: #f97316;">Amount price : $ 15
+                                    </td>
+                                </tr>
+
+                                <!-- Group 2 Header -->
+                                <tr class="table-group-header">
+                                    <td colspan="7" class="branch-header" style="border-top: 2px solid #fff;">Seim Reap
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><a href="#" class="text-primary text-decoration-none">KH-2093864-AB2</a></td>
+                                    <td>00987654</td>
+                                    <td>08987654</td>
+                                    <td>Clothes</td>
+                                    <td>12, April 2025</td>
+                                    <td>$ 3</td>
+                                    <td>Seim Reap - Phnom Penh</td>
+                                </tr>
+                                <tr>
+                                    <td><a href="#" class="text-primary text-decoration-none">KH-2093864-AB2</a></td>
+                                    <td>00987654</td>
+                                    <td>08987654</td>
+                                    <td>Clothes</td>
+                                    <td>12, April 2025</td>
+                                    <td>$ 3</td>
+                                    <td>Seim Reap - Phnom Penh</td>
+                                </tr>
+                                <tr class="group-summary-row">
+                                    <td colspan="4" class="ps-3 text-warning" style="color: #f97316;">Total : 5 shipment
+                                    </td>
+                                    <td colspan="3" class="text-end pe-4 text-warning" style="color: #f97316;">Amount
+                                        price : $ 15</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

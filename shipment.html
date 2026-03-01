@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DLTS Cambodia - Shipment List</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* Print Preview Specific Styles */
+      .print-preview-container {
+        font-family: "Kantumruy Pro", sans-serif;
+        color: #000;
+        background: #fff;
+        padding: 20px;
+      }
+
+      .invoice-header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .invoice-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .invoice-subtitle {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .invoice-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+
+      .info-col {
+        flex: 1;
+      }
+
+      .info-row {
+        display: flex;
+        margin-bottom: 8px;
+        align-items: center;
+      }
+
+      .info-label {
+        width: 120px;
+        font-weight: 500;
+      }
+
+      .info-value {
+        font-weight: 600;
+      }
+
+      .qr-code-section {
+        text-align: right;
+      }
+
+      .qr-placeholder {
+        width: 120px;
+        height: 120px;
+        margin-left: auto;
+        display: block;
+      }
+
+      .qr-text {
+        font-size: 12px;
+        margin-top: 5px;
+      }
+
+      .invoice-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+      }
+
+      .invoice-table th,
+      .invoice-table td {
+        border: 1px solid #dee2e6;
+        padding: 10px;
+        text-align: left;
+      }
+
+      .invoice-table th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+      }
+
+      .total-row {
+        background-color: #f8f9fa;
+        font-weight: 700;
+      }
+
+      .modal-footer-print {
+        border-top: none;
+        padding: 20px;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .btn-print-action {
+        padding: 10px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+
+      /* Essential Print Rules */
+      @media print {
+        /* Hide the entire body content */
+        body > * {
+          display: none !important;
+        }
+
+        /* Only show the modal */
+        body > #printPreviewModal {
+          display: block !important;
+          position: absolute !important;
+          top: 0 !important;
+          left: 0 !important;
+          width: 100% !important;
+          height: auto !important;
+          background: white !important;
+          visibility: visible !important;
+        }
+
+        #printPreviewModal * {
+          visibility: visible !important;
+        }
+
+        .modal-dialog {
+          max-width: 100% !important;
+          width: 100% !important;
+          margin: 0 !important;
+        }
+
+        .modal-content {
+          border: none !important;
+          box-shadow: none !important;
+        }
+
+        .modal-header,
+        .modal-footer,
+        .modal-footer-print,
+        .btn-close,
+        .btn-print-action {
+          display: none !important;
+        }
+
+        .print-preview-container {
+          padding: 20px !important;
+          width: 100% !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Top Navbar -->
+    <nav class="top-navbar">
+      <div class="brand-logo">
+        <div class="logo-circle">DL</div>
+        <div>
+          <div class="fw-bold">DLTS Cambodia</div>
+          <div style="font-size: 0.75rem; font-weight: 400; opacity: 0.9">
+            Domestic Logistic Tracking - Gen-Z-UI
+          </div>
+        </div>
+      </div>
+      <div class="user-profile">
+        <div class="text-end d-none d-md-block">
+          <div class="fw-bold">Hello,</div>
+          <div style="font-size: 0.8rem">SAY Koemsor</div>
+        </div>
+        <img
+          src="https://ui-avatars.com/api/?name=Say+Koemsor&background=0D8ABC&color=fff"
+          alt="User"
+          class="user-avatar"
+        />
+      </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">MAIN</div>
+      <nav class="nav flex-column">
+        <a href="index.html" class="nav-link">
+          <i class="bi bi-grid-1x2-fill"></i> Dashboard
+        </a>
+        <a href="shipment.html" class="nav-link active">
+          <i class="bi bi-plus-circle"></i> Shipment
+        </a>
+        <a href="tracking.html" class="nav-link">
+          <i class="bi bi-eye"></i> Tracking Page
+        </a>
+        <a href="branches.html" class="nav-link">
+          <i class="bi bi-diagram-3"></i> Branches
+        </a>
+        <a href="users.html" class="nav-link">
+          <i class="bi bi-people"></i> Users
+        </a>
+        <a href="report.html" class="nav-link">
+          <i class="bi bi-file-earmark-text"></i> Report
+        </a>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div
+        class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3"
+      >
+        <h2 class="fw-bold m-0 text-primary">Shipment List</h2>
+
+        <div class="d-flex gap-3 align-items-center flex-wrap">
+          <button
+            class="btn btn-primary rounded-pill px-4"
+            style="background-color: #7c3aed; border-color: #7c3aed"
+            data-bs-toggle="modal"
+            data-bs-target="#createShipmentModal"
+          >
+            Add Shipment
+          </button>
+
+          <div
+            class="bg-white px-3 py-2 rounded-3 shadow-sm d-flex align-items-center gap-2"
+          >
+            <span>12, December 2025</span>
+            <i class="bi bi-calendar"></i>
+          </div>
+
+          <div class="input-group" style="width: 250px">
+            <span class="input-group-text bg-white border-end-0"
+              ><i class="bi bi-search"></i
+            ></span>
+            <input
+              type="text"
+              class="form-control border-start-0 ps-0"
+              placeholder="Search......"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Section -->
+      <div class="table-container p-0 overflow-hidden">
+        <div
+          class="p-3 bg-light border-bottom fw-bold"
+          style="background-color: #e5e7eb"
+        >
+          Phnom Penh
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light">
+              <tr>
+                <th>
+                  Tracking code <i class="bi bi-caret-down-fill small"></i>
+                </th>
+                <th>Item ID <i class="bi bi-caret-down-fill small"></i></th>
+                <th>Sender <i class="bi bi-caret-down-fill small"></i></th>
+                <th>Receiver <i class="bi bi-caret-down-fill small"></i></th>
+                <th>Item name</th>
+                <th>Item Type</th>
+                <th>Fee</th>
+                <th>
+                  Service ttype <i class="bi bi-caret-down-fill small"></i>
+                </th>
+                <th>Date Time</th>
+                <th>Destination <i class="bi bi-caret-down-fill small"></i></th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Rows -->
+              <tr>
+                <td>
+                  <a href="#" class="text-decoration-none">KH-2093864-AB2</a>
+                </td>
+                <td>0098</td>
+                <td>00987654</td>
+                <td>08987654</td>
+                <td>Clothes</td>
+                <td>Clothes</td>
+                <td>$ 1.5</td>
+                <td>Normal</td>
+                <td>12, April 2025</td>
+                <td>Seim reab - PP</td>
+                <td>Created</td>
+                <td>
+                  <button class="btn-action-delete">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="#" class="text-decoration-none">KH-2093864-AB2</a>
+                </td>
+                <td>0098</td>
+                <td>00987654</td>
+                <td>08987654</td>
+                <td>Clothes</td>
+                <td>Clothes</td>
+                <td>$ 1.5</td>
+                <td>Normal</td>
+                <td>12, April 2025</td>
+                <td>Seim reab - PP</td>
+                <td>Created</td>
+                <td>
+                  <button class="btn-action-delete">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="#" class="text-decoration-none">KH-2093864-AB2</a>
+                </td>
+                <td>0098</td>
+                <td>00987654</td>
+                <td>08987654</td>
+                <td>Clothes</td>
+                <td>Clothes</td>
+                <td>$ 1.5</td>
+                <td>Normal</td>
+                <td>12, April 2025</td>
+                <td>Seim reab - PP</td>
+                <td>Created</td>
+                <td>
+                  <button class="btn-action-delete">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="#" class="text-decoration-none">KH-2093864-AB2</a>
+                </td>
+                <td>0098</td>
+                <td>00987654</td>
+                <td>08987654</td>
+                <td>Clothes</td>
+                <td>Clothes</td>
+                <td>$ 1.5</td>
+                <td>Normal</td>
+                <td>12, April 2025</td>
+                <td>Seim reab - PP</td>
+                <td>Created</td>
+                <td>
+                  <button class="btn-action-delete">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="#" class="text-decoration-none">KH-2093864-AB2</a>
+                </td>
+                <td>0098</td>
+                <td>00987654</td>
+                <td>08987654</td>
+                <td>Clothes</td>
+                <td>Clothes</td>
+                <td>$ 1.5</td>
+                <td>Normal</td>
+                <td>12, April 2025</td>
+                <td>Seim reab - PP</td>
+                <td>Created</td>
+                <td>
+                  <button class="btn-action-delete">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="#" class="text-decoration-none">KH-2093864-AB2</a>
+                </td>
+                <td>0098</td>
+                <td>00987654</td>
+                <td>08987654</td>
+                <td>Clothes</td>
+                <td>Clothes</td>
+                <td>$ 1.5</td>
+                <td>Normal</td>
+                <td>12, April 2025</td>
+                <td>Seim reab - PP</td>
+                <td>Created</td>
+                <td>
+                  <button class="btn-action-delete">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- Create Shipment Modal -->
+    <div
+      class="modal fade"
+      id="createShipmentModal"
+      tabindex="-1"
+      aria-labelledby="createShipmentModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div
+          please
+          generate
+          this
+          ui
+          to
+          pop
+          up
+          on
+          shipment.html
+          page
+          when
+          i
+          click
+          add
+          shipment
+          class="modal-content border-0 shadow-lg"
+          style="border-radius: 10px; overflow: hidden"
+        >
+          <!-- Modal Header -->
+          <div
+            class="modal-header text-white border-0"
+            style="background-color: #6366f1; padding: 15px 25px"
+          >
+            <h5 class="modal-title fw-bold" id="createShipmentModalLabel">
+              Create Shipment
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <!-- Modal Body -->
+          <div class="modal-body p-4 bg-white">
+            <form>
+              <div class="row g-3 mb-3">
+                <!-- Row 1 -->
+                <div class="col-md-6">
+                  <label class="form-label text-dark fw-medium"
+                    >Type of Service <span class="text-danger">*</span></label
+                  >
+                  <select class="form-select">
+                    <option selected disabled></option>
+                    <option>Normal</option>
+                    <option>Express</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label text-dark fw-medium"
+                    >Item type</label
+                  >
+                  <select class="form-select">
+                    <option selected disabled></option>
+                    <option>Document</option>
+                    <option>Parcel</option>
+                  </select>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="col-md-6">
+                  <label class="form-label text-dark fw-medium"
+                    >Sender Phone Number
+                    <span class="text-danger">*</span></label
+                  >
+                  <input type="text" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label text-dark fw-medium"
+                    >Receiver Phone Number<span class="text-danger"
+                      >*</span
+                    ></label
+                  >
+                  <input type="text" class="form-control" />
+                </div>
+
+                <!-- Row 3 -->
+                <div class="col-md-6">
+                  <label class="form-label text-dark fw-medium"
+                    >Item name <span class="text-danger">*</span></label
+                  >
+                  <input type="text" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label text-dark fw-medium"
+                    >Item value <span class="text-danger">*</span></label
+                  >
+                  <input type="text" class="form-control" />
+                </div>
+
+                <!-- Row 4 -->
+                <div class="col-md-6">
+                  <label class="form-label text-dark fw-medium"
+                    >Price Of Package<span class="text-danger">*</span></label
+                  >
+                  <input type="text" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label text-dark fw-medium"
+                    >Fee<span class="text-danger">*</span></label
+                  >
+                  <select class="form-select">
+                    <option selected disabled></option>
+                    <!-- Options -->
+                  </select>
+                </div>
+
+                <!-- Row 5 -->
+                <div class="col-md-6">
+                  <label class="form-label text-dark fw-medium"
+                    >Shipment status</label
+                  >
+                  <select class="form-select">
+                    <option selected disabled></option>
+                    <option>Created</option>
+                    <!-- Options -->
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label text-dark fw-medium">Weight</label>
+                  <input type="text" class="form-control" />
+                </div>
+
+                <!-- Row 6 -->
+                <div class="col-md-6">
+                  <label class="form-label text-dark fw-medium"
+                    >Origin branch</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Phnom Penh (Auto fill)"
+                    disabled
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label text-dark fw-medium">Remark</label>
+                  <input type="text" class="form-control" />
+                </div>
+
+                <!-- Row 7 (Location) -->
+                <div class="col-12 mt-4">
+                  <div class="bg-light p-3 rounded-2">
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label text-dark fw-bold"
+                          >Province City
+                          <span class="text-danger">*</span></label
+                        >
+                        <select class="form-select">
+                          <option selected disabled></option>
+                          <!-- Options -->
+                        </select>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label text-dark fw-bold"
+                          >To Destination
+                          <span class="text-danger">*</span></label
+                        >
+                        <select class="form-select">
+                          <option selected disabled></option>
+                          <!-- Options -->
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <!-- Footer -->
+            <div class="d-flex justify-content-end gap-3 mt-4 pt-3 border-top">
+              <button
+                type="button"
+                class="btn btn-danger px-4 py-2 text-white"
+                data-bs-dismiss="modal"
+                style="
+                  border-radius: 6px;
+                  background-color: #ef4444;
+                  border: none;
+                "
+              >
+                <i class="bi bi-x-lg me-2"></i>Close
+              </button>
+              <button
+                type="button"
+                id="save_and_print"
+                class="btn btn-primary px-4 py-2"
+                style="
+                  border-radius: 6px;
+                  background-color: #3b82f6;
+                  border: none;
+                "
+              >
+                <i class="bi bi-printer me-2"></i>Save & Print
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Print Preview Modal -->
+    <div
+      class="modal fade"
+      id="printPreviewModal"
+      tabindex="-1"
+      aria-labelledby="printPreviewModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div
+          class="modal-content border-0 shadow-lg"
+          style="border-radius: 12px; overflow: hidden"
+        >
+          <div class="modal-body p-0">
+            <div class="print-preview-container">
+              <div class="invoice-header">
+                <div class="invoice-title">DLTS Cambodia</div>
+                <div class="invoice-subtitle">DLTS Cambodia Co.,Ltd</div>
+              </div>
+
+              <div class="invoice-info">
+                <div class="info-col">
+                  <div class="info-row">
+                    <span class="info-label">លេខកូដផ្ញើ</span>
+                    <span class="info-value">: dlts00122-983</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">តម្លៃអីវ៉ាន់ពិត</span>
+                    <span class="info-value">: 50.00 $</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">ថ្ងៃខែផ្ញើ</span>
+                    <span class="info-value">: 17/02/2026</span>
+                  </div>
+                </div>
+                <div class="info-col qr-code-section">
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=DLTS-00122-983"
+                    alt="QR Code"
+                    class="qr-placeholder"
+                  />
+                  <div class="qr-text">ស្កេនទីនេះដើម្បីតាមដានអីវ៉ាន់</div>
+                </div>
+              </div>
+
+              <table class="invoice-table">
+                <thead>
+                  <tr>
+                    <th style="width: 25%">ប្រភេទអីវ៉ាន់</th>
+                    <th colspan="3">ប្រភេទអីវ៉ាន់</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>ប្រភេទអីវ៉ាន់</td>
+                    <td style="width: 25%">ot dg</td>
+                    <td style="width: 25%">លេខអ្នកទទូល</td>
+                    <td style="width: 25%">0963814319</td>
+                  </tr>
+                  <tr>
+                    <td>ផ្ញើពីសាខា</td>
+                    <td>Toul Kork</td>
+                    <td>ទិសដៅ</td>
+                    <td>Kampng cham</td>
+                  </tr>
+                  <tr>
+                    <td>ប្រភេទអីវ៉ាន់</td>
+                    <td>6,000 riel</td>
+                    <td>តម្លៃដឹកដល់ផ្ទះ</td>
+                    <td></td>
+                  </tr>
+                  <tr class="total-row">
+                    <td colspan="3" class="text-center">សរុបបង់ប្រាក់</td>
+                    <td>6,000 riel</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="modal-footer modal-footer-print bg-light">
+            <button
+              type="button"
+              class="btn btn-secondary btn-print-action"
+              data-bs-dismiss="modal"
+              style="background-color: #e5e7eb; border: none; color: #000"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary btn-print-action"
+              style="background-color: #0095ff; border: none"
+              onclick="window.print()"
+            >
+              Print
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document
+        .getElementById("save_and_print")
+        .addEventListener("click", function () {
+          // Hide current modal
+          const createModal = bootstrap.Modal.getInstance(
+            document.getElementById("createShipmentModal"),
+          );
+          createModal.hide();
+
+          // Show print preview modal
+          const printModal = new bootstrap.Modal(
+            document.getElementById("printPreviewModal"),
+          );
+          printModal.show();
+        });
+    </script>
+  </body>
+</html>

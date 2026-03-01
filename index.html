@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DLTS Cambodia - Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Top Navbar -->
+    <nav class="top-navbar">
+        <div class="brand-logo">
+            <div class="logo-circle">DL</div>
+            <div>
+                <div class="fw-bold">DLTS Cambodia</div>
+                <div style="font-size: 0.75rem; font-weight: 400; opacity: 0.9;">Domestic Logistic Tracking - Gen-Z-UI
+                </div>
+            </div>
+        </div>
+        <div class="user-profile">
+            <div class="text-end d-none d-md-block">
+                <div class="fw-bold">Hello,</div>
+                <div style="font-size: 0.8rem;">SAY Koemsor</div>
+            </div>
+            <img src="https://ui-avatars.com/api/?name=Say+Koemsor&background=0D8ABC&color=fff" alt="User"
+                class="user-avatar">
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">MAIN</div>
+        <nav class="nav flex-column">
+            <a href="index.html" class="nav-link active">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            </a>
+            <a href="shipment.html" class="nav-link">
+                <i class="bi bi-plus-circle"></i> Shipment
+            </a>
+            <a href="tracking.html" class="nav-link">
+                <i class="bi bi-eye"></i> Tracking Page
+            </a>
+            <a href="branches.html" class="nav-link">
+                <i class="bi bi-diagram-3"></i> Branches
+            </a>
+            <a href="users.html" class="nav-link">
+                <i class="bi bi-people"></i> Users
+            </a>
+            <a href="report.html" class="nav-link">
+                <i class="bi bi-file-earmark-text"></i> Report
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold m-0">Shipment Overview</h2>
+            <div class="bg-white px-3 py-2 rounded-3 shadow-sm d-flex align-items-center gap-2">
+                <span>12, December 2025</span>
+                <i class="bi bi-calendar"></i>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-2 col-sm-6" style="width: 20%;">
+                <div class="stat-card">
+                    <div class="label">Total Today</div>
+                    <div class="value">128</div>
+                    <span class="badge-custom badge-green">+12 vs yesterday</span>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-6" style="width: 20%;">
+                <div class="stat-card">
+                    <div class="label">Onroute</div>
+                    <div class="value" style="color: #d97706;">128</div>
+                    <span class="badge-custom badge-yellow">+12 vs yesterday</span>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-6" style="width: 20%;">
+                <div class="stat-card">
+                    <div class="label">In Transit</div>
+                    <div class="value" style="color: #0ea5e9;">128</div>
+                    <span class="badge-custom badge-blue">+12 vs yesterday</span>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-6" style="width: 20%;">
+                <div class="stat-card">
+                    <div class="label">Delivered</div>
+                    <div class="value" style="color: #16a34a;">51</div>
+                    <span class="badge-custom badge-green">Before 18 :00</span>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-6" style="width: 20%;">
+                <div class="stat-card">
+                    <div class="label">Cancel</div>
+                    <div class="value" style="color: #dc2626;">128</div>
+                    <span class="badge-custom badge-red">Cancelled</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <div class="table-container">
+            <div class="d-flex align-items-center mb-3">
+                <div class="d-flex align-items-center gap-2 bg-light px-3 py-2 rounded">
+                    <span>All Branches</span>
+                    <i class="bi bi-chevron-down"></i>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Code <i class="bi bi-caret-down-fill small"></i></th>
+                            <th>Sender <i class="bi bi-caret-down-fill small"></i></th>
+                            <th>Receiver <i class="bi bi-caret-down-fill small"></i></th>
+                            <th>Tracking <i class="bi bi-caret-down-fill small"></i></th>
+                            <th>Type Packag</th>
+                            <th>Type of service</th>
+                            <th>Price</th>
+                            <th>Date Time</th>
+                            <th>Destination <i class="bi bi-caret-down-fill small"></i></th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="#" class="text-decoration-none">KH-2093864-AB2</a></td>
+                            <td>00987654</td>
+                            <td>08987654</td>
+                            <td><span class="status-badge status-on-route">• On route</span></td>
+                            <td>Clothes</td>
+                            <td>Normal</td>
+                            <td>$ 1.5</td>
+                            <td>12, April 2025 <span class="text-danger small">8:00 AM</span></td>
+                            <td>Seim reab - PP</td>
+                            <td>Brayat bek <button class="btn-action-delete float-end"><i
+                                        class="bi bi-x-lg"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td><a href="#" class="text-decoration-none">KH-2093864-AB2</a></td>
+                            <td>00987654</td>
+                            <td>08987654</td>
+                            <td><span class="status-badge status-on-route">• On route</span></td>
+                            <td>Clothes</td>
+                            <td>Normal</td>
+                            <td>$ 1.5</td>
+                            <td>12, April 2025 <span class="text-danger small">8:00 AM</span></td>
+                            <td>Seim reab - PP</td>
+                            <td>Brayat bek <button class="btn-action-delete float-end"><i
+                                        class="bi bi-x-lg"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td><a href="#" class="text-decoration-none">KH-2093864-AB2</a></td>
+                            <td>00987654</td>
+                            <td>08987654</td>
+                            <td><span class="status-badge status-in-transit">• In Transit</span></td>
+                            <td>Clothes</td>
+                            <td>Normal</td>
+                            <td>$ 1.5</td>
+                            <td>12, April 2025 <span class="text-danger small">8:00 AM</span></td>
+                            <td>Seim reab - PP</td>
+                            <td>Brayat bek <button class="btn-action-delete float-end"><i
+                                        class="bi bi-x-lg"></i></button></td>
+                        </tr>
+                        <!-- Repeat rows as needed -->
+                        <tr>
+                            <td><a href="#" class="text-decoration-none">KH-2093864-AB2</a></td>
+                            <td>00987654</td>
+                            <td>08987654</td>
+                            <td><span class="status-badge status-in-transit">• In Transit</span></td>
+                            <td>Clothes</td>
+                            <td>Normal</td>
+                            <td>$ 1.5</td>
+                            <td>12, April 2025 <span class="text-danger small">8:00 AM</span></td>
+                            <td>Seim reab - PP</td>
+                            <td>Brayat bek <button class="btn-action-delete float-end"><i
+                                        class="bi bi-x-lg"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td><a href="#" class="text-decoration-none">KH-2093864-AB2</a></td>
+                            <td>00987654</td>
+                            <td>08987654</td>
+                            <td><span class="status-badge status-in-transit">• In Transit</span></td>
+                            <td>Clothes</td>
+                            <td>Normal</td>
+                            <td>$ 1.5</td>
+                            <td>12, April 2025 <span class="text-danger small">8:00 AM</span></td>
+                            <td>Seim reab - PP</td>
+                            <td>Brayat bek <button class="btn-action-delete float-end"><i
+                                        class="bi bi-x-lg"></i></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
